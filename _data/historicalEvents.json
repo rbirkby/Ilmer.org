@@ -51,6 +51,16 @@
     "labels": ["document", "inheritance", "manor"]
   },
   {
+    "date": "1217",
+    "title": "Carucage tax",
+    "description": "Henry III imposes the [medieval land tax](/history/carucage-1217/), charged at 3 shillings per hide (a unit of land area), assessing Ilmer and Aston at 35 s. 0 d.",
+    "references": [
+      "[Carucage tax, 1217](https://en.wikipedia.org/wiki/Carucage)",
+      "[Bucks Record Society](https://bucksrecsoc.org.uk/BRS-VOLUMES/brs-vol-14.pdf#page=130)"
+    ],
+    "labels": ["taxation"]
+  },
+  {
     "date": "14 Jan. 1221/22",
     "title": "Manor Claim Settled",
     "description": "A legal claim to half the manor by other descendants of the Romenel family is settled, securing the title for Albreda de Jarponville.\n\n > 6 Hen. III, Westm., octave of S. Hilary [14—20 Jan., 1222]: Rob. Achard, Rog. de Cauz, Aymery de Nodariis, and Gilb. de Sancto Claro pet. and (i) Albreda de Garpervill ten.; a moiety of the manor of ILMERE; (ii) Alice wid. Thorn. s. Bernard ten. ; a moiety of the manor of ESTON ; (iii) Ralf s. Bernard; a moiety of the manor of ADINTON; R.R.A. and G. claim the moieties as their reasonable portion of the inheritance which was of David de Romenel their ancestor; they quitclaimed; saving to G. 1 hide land in  Sucot which he formerly held of Albr. ; A. A. and R. gave to R.R.A. and G. 40 mks. of silver. ",
@@ -297,6 +307,13 @@
     "description": "The future owner (reversion) of the manor, John Blacket, dies.",
     "references": ["Escheats Rolls, 2 Edward III, no. 27"],
     "labels": ["death", "manor", "person", "property"]
+  },
+  {
+    "date": "1332",
+    "title": "Fifteen and Tenth tax",
+    "description": "Ilmer is assessed for the [Fifteen and Tenth](/history/1332-fifteenth-and-tenth/) tax.",
+    "references": ["[Bucks Record Society](https://bucksrecsoc.org.uk/BRS-VOLUMES/brs-vol-14.pdf#page=31)"],
+    "labels": ["taxation"]
   },
   {
     "date": "1 Feb. 1333/4",
@@ -850,6 +867,13 @@
     "labels": ["manor", "property"]
   },
   {
+    "date": "1523",
+    "title": "War subsidy of 15 Henry VIII",
+    "description": "A [war subsidy](/history/1524-subsidy/) is recorded for the 15th year of Henry VIII's reign.",
+    "references": ["[Bucks Record Society](https://bucksrecsoc.org.uk/BRS-VOLUMES/brs-vol-08.pdf)"],
+    "labels": ["taxation"]
+  },
+  {
     "date": "1534",
     "title": "Church Surveyed for Royal Taxation",
     "description": "During the Reformation, the General Ecclesiastical Survey (Valor Ecclesiasticus) was conducted to determine taxes payable to Henry VIII instead of the Pope. It recorded the annual deductions for the Ilmer rectory pension at 6 shillings 8 pence, with a free rent of 2 pence.",
@@ -1105,6 +1129,13 @@
     "description": "The third of the church bells was cast. It is inscribed *Henri Knight made mee ano 1618*.",
     "references": [],
     "labels": ["church"]
+  },
+  {
+    "date": "1635",
+    "title": "Ship Money Tax",
+    "description": "Ilmer is assessed for the [Ship Money](/history/ship-money/) tax.",
+    "references": ["[Bucks Record Society](https://bucksrecsoc.org.uk/BRS-VOLUMES/brs-vol-13.pdf)"],
+    "labels": ["taxation"]
   },
   {
     "date": "17 Jul. 1637",
@@ -1448,6 +1479,13 @@
     "labels": ["economy"]
   },
   {
+    "date": "1782",
+    "title": "Land Tax",
+    "description": "Ilmer is assessed for the [Land Tax](/history/land-tax-1782/).",
+    "references": ["Bucks Archive, Q/RPL/1/3"],
+    "labels": ["taxation"]
+  },
+  {
     "date": "1783",
     "title": "Poor Relief Costs Drop",
     "description": "The cost of supporting the parish's poor drops significantly to £28.",
@@ -1488,6 +1526,13 @@
     "description": "Lease agreements with Lord Chesterfield mentioned Lower Farm, Middle Farm, and 'Coal Harbour' Farm.",
     "references": ["the W.H.Smith estate papers, Reading University"],
     "labels": ["farm", "property", "lease"]
+  },
+  {
+    "date": "1798",
+    "title": "Land Tax",
+    "description": "Ilmer is assessed for the [Land Tax](/history/land-tax-1798/).",
+    "references": ["National Archives, IR 23 3"],
+    "labels": ["taxation"]
   },
   {
     "date": "1798",
