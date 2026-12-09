@@ -824,6 +824,15 @@
     "labels": ["manor", "property", "lease"]
   },
   {
+    "date": "18 Sep. 1505",
+    "title": "Vicar neglects chancel repair",
+    "description": "Thomas Payne and John Goodymer, churchwardens of the parish church of Ilmer, reported officially that the rector of the same church had neglected to repair the chancel of the said church, so that it was in danger of collapsing, etc.\n\n>Thomas Payne et Johannes Goodymer iconomi ecclesie parochialis de Ylmer detexerunt officio quod rector elusdem ecclesie neglegit reparare cancellam [sic] eiusdem ecclesie ita quod minatur rulnam etc.\n\nThe vicar at the time was John Taylor.",
+    "references": [
+      "[Courts and Wills, Buckinghamshire Record Society vol. 19, pp. 206-207](https://www.bucksrecsoc.org.uk/BRS-VOLUMES/brs-vol-19.pdf#page=237)."
+    ],
+    "labels": ["church"]
+  },
+  {
     "date": "8 Nov. 1506",
     "title": "Sir Edward Hastings dies",
     "description": "Edward Hastings, husband of Mary (daughter of Thomas de Hungerford) dies. Soon after, Mary marries Sir Richard Sacheverell.",
@@ -2126,6 +2135,15 @@
     "description": "Mr Read, farmer, was at Manor Farm.",
     "references": ["Bucks Advertiser & Aylesbury News, 11 Sep 1886"],
     "labels": ["farm", "manor", "property"]
+  },
+  {
+    "date": "31 Dec. 1886",
+    "title": "School bye-laws approved for the parish of Illmire",
+    "description": "Queen Victoria approved the school bye-laws.",
+    "references": [
+      "[London Gazette, 7 Jan 1887, pg 100](https://www.thegazette.co.uk/London/issue/25662/page/100/data.pdf)"
+    ],
+    "labels": ["education", "government"]
   },
   {
     "date": "1887",
@@ -3439,6 +3457,13 @@
     "description": "A folk dance was held at Ilmer House, hosted by Mr & Mrs Attenborough.",
     "references": ["Bucks Herald, 8 Aug 1947"],
     "labels": ["housing"]
+  },
+  {
+    "date": "27 Jun. 1948",
+    "title": "James Arthur Brown killed",
+    "description": "The 38-year-old tractor driver of The Green died when his motorbike collided with a car driven by Edgar Young on Longwick Road at around 7pm, on his return from the Red Lion, where he had drunk half a pint of beer. He was a long-time employee of W J Claridge at Lower Farm and left behind his widow, Marjorie and was [buried 2nd July](/history/st-peters-burials/).",
+    "references": ["Bucks Herald, 2 Jul 1948", "Bucks Herald, 16 Jul 1948"],
+    "labels": ["death"]
   },
   {
     "date": "29 Jul. 1949",
