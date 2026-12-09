@@ -2,6 +2,12 @@
 
 Generated automatically from [Conventional Commits](https://www.conventionalcommits.org/) by `scripts/changelog.ts`. Do not edit by hand.
 
+## December 2026
+
+### Features
+
+- Timeline events ([273b99c](https://github.com/rbirkby/Ilmer.org/commit/273b99ccdb47cb390ce0cf2ce8c486d367ccbef2))
+
 ## November 2026
 
 ### Features
