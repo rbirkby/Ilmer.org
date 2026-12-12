@@ -6,6 +6,7 @@ Generated automatically from [Conventional Commits](https://www.conventionalcomm
 
 ### Features
 
+- 3D church reconstruction photorealism ([0a0ae3f](https://github.com/rbirkby/Ilmer.org/commit/0a0ae3f596ca82f83e202b4d059107fdededcf7c))
 - Timeline events ([273b99c](https://github.com/rbirkby/Ilmer.org/commit/273b99ccdb47cb390ce0cf2ce8c486d367ccbef2))
 
 ## November 2026
