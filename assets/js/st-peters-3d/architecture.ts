@@ -2419,7 +2419,8 @@ export function capSolidMasonry(root: THREE.Object3D, coreColour: THREE.Vector3 
     c = m.clone();
     c.side = THREE.DoubleSide;
     c.shadowSide = THREE.BackSide;
-    c.onBeforeCompile = (shader) => {
+    c.onBeforeCompile = (shader, renderer) => {
+      m.onBeforeCompile(shader, renderer);
       shader.uniforms.solidCoreColour = { value: coreColour };
       shader.fragmentShader = shader.fragmentShader
         .replace('void main() {', 'uniform vec3 solidCoreColour;\nvoid main() {')
@@ -2428,7 +2429,7 @@ export function capSolidMasonry(root: THREE.Object3D, coreColour: THREE.Vector3 
           '#include <dithering_fragment>\n\tif (!gl_FrontFacing) gl_FragColor = vec4(solidCoreColour, 1.0);'
         );
     };
-    c.customProgramCacheKey = () => 'solid-core';
+    c.customProgramCacheKey = () => 'solid-core-' + m.customProgramCacheKey();
     byColour.set(colorKey, c);
     return c;
   };

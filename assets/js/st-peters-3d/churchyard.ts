@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { canvas2d, canvasTexture, makeCanvas } from './canvas-utils.ts';
+import { canvas2d, canvasTexture, makeCanvas, mulberry32 } from './canvas-utils.ts';
 import { addBox, boxMesh } from './mesh-utils.ts';
 import { DIM, getGroundHeight, groundOutlineRadius } from './dimensions.ts';
 import { CHURCHYARD_MEMORIALS, surveyGridToWorld } from './memorials-data.ts';
@@ -853,7 +853,7 @@ export function getLeafClusterMaterial(foliageHex: number, isEvergreen: boolean)
   const ctx = canvas2d(canvas);
   ctx.clearRect(0, 0, size, size);
 
-  const base = new THREE.Color(foliageHex);
+  const base = new THREE.Color(foliageHex).convertLinearToSRGB();
   const br = Math.round(base.r * 255);
   const bg = Math.round(base.g * 255);
   const bb = Math.round(base.b * 255);
@@ -880,7 +880,7 @@ export function getLeafClusterMaterial(foliageHex: number, isEvergreen: boolean)
   }
 
   // Individual overlapping botanical leaves leaving ~40% airy open sky gaps
-  const leafCount = isEvergreen ? 115 : 82;
+  const leafCount = isEvergreen ? 310 : 370;
   for (let i = 0; i < leafCount; i++) {
     const dist = Math.pow(rand(), 0.72) * (size * 0.44);
     const theta = rand() * Math.PI * 2;
@@ -909,8 +909,8 @@ export function getLeafClusterMaterial(foliageHex: number, isEvergreen: boolean)
       ctx.fill();
     } else {
       // Pointed deciduous oak/beech autumn leaf silhouette
-      const len = 11 + rand() * 11;
-      const wid = 5 + rand() * 5.5;
+      const len = 4 + rand() * 6;
+      const wid = 2.5 + rand() * 3.5;
       ctx.beginPath();
       ctx.moveTo(-len, 0);
       ctx.quadraticCurveTo(0, -wid, len, 0);
@@ -1004,7 +1004,7 @@ function buildTree(
   }
 
   // Deciduous churchyard tree: tapered trunk + spreading primary limbs + twigs + airy semi-transparent leafy crown
-  const trunkH = height * 0.44;
+  const trunkH = height * 0.36;
   const limbGirth = (1 + girth) / 2;
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * girth, 0.24 * girth, trunkH, 9), barkMat);
   trunk.position.y = trunkH * 0.5;
@@ -1015,8 +1015,8 @@ function buildTree(
   const branchTips: [number, number, number][] = [];
   for (let i = 0; i < 5; i++) {
     const az = (i / 5) * Math.PI * 2 + (rand() - 0.5) * 0.35;
-    const tilt = 0.42 + rand() * 0.32;
-    const limbLen = height * (0.3 + rand() * 0.1);
+    const tilt = 0.32 + rand() * 0.66;
+    const limbLen = height * (0.34 + rand() * 0.15);
     const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.038 * limbGirth, 0.088 * limbGirth, limbLen, 6), barkMat);
     const dirX = Math.sin(tilt) * Math.cos(az);
     const dirY = Math.cos(tilt);
@@ -1054,6 +1054,39 @@ function buildTree(
     ]);
   }
 
+  // Smaller, lower boughs break up the main fork and carry the outer sprays.
+  for (let i = 0; i < 7; i++) {
+    const base = new THREE.Vector3(0, trunkH * (0.54 + 0.43 * rand()), 0);
+    const az = i * 2.4 + rand() * 0.65;
+    const reach = height * (0.13 + rand() * 0.19);
+    const elbow = base
+      .clone()
+      .add(new THREE.Vector3(Math.cos(az) * reach * 0.58, reach * 0.36, Math.sin(az) * reach * 0.58));
+    const bough = (a: THREE.Vector3, b: THREE.Vector3, r: number) => {
+      const dir = b.clone().sub(a);
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.46, r, dir.length(), 5), barkMat);
+      mesh.position.lerpVectors(a, b, 0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      mesh.castShadow = true;
+      g.add(mesh);
+    };
+    bough(base, elbow, 0.061 * limbGirth);
+    for (const side of [-1, 1]) {
+      const angle = az + side * rand();
+      const tip = elbow
+        .clone()
+        .add(
+          new THREE.Vector3(
+            Math.cos(angle) * reach * 0.52,
+            reach * (0.28 + rand() * 0.52),
+            Math.sin(angle) * reach * 0.52
+          )
+        );
+      bough(elbow, tip, 0.029 * limbGirth);
+      addLeafCluster(tip.x, tip.y, tip.z, height * (0.09 + rand() * 0.065));
+    }
+  }
+
   // Upper crown apex tip
   branchTips.push([0, height * 0.84, 0], [0, height * 0.72, 0]);
 
@@ -1084,7 +1117,7 @@ function buildTree(
   branchTips.forEach(([bx, by, bz]) => {
     const clusterCount = 2;
     for (let c = 0; c < clusterCount; c++) {
-      const jitter = height * 0.09;
+      const jitter = height * 0.17;
       addLeafCluster(
         bx + (rand() - 0.5) * jitter,
         by + (rand() - 0.35) * jitter,
@@ -1605,6 +1638,64 @@ export function buildNorthChurchyardRailings(mats: ChurchMats, frontage: readonl
   return { group: g, westGate, eastGate, kissingGates: createKissingGateAnimator(gates) };
 }
 
+// An illustrative field boundary beyond the walkable area. One cutout follows the terrain
+// perimeter, so the distant foliage has parallax without adding hundreds of shadow casters.
+function fieldBoundary() {
+  const width = 4096;
+  const height = 256;
+  const canvas = makeCanvas(width, height);
+  const ctx = canvas2d(canvas);
+  const rand = mulberry32(1176);
+  function branch(x: number, y: number, angle: number, length: number, depth: number) {
+    const u = x + Math.sin(angle) * length;
+    const v = y - Math.cos(angle) * length;
+    ctx.lineWidth = Math.max(0.65, length * 0.105);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(u, v);
+    ctx.stroke();
+    if (depth > 0) {
+      branch(u, v, angle - 0.12 - rand() * 0.62, length * (0.64 + rand() * 0.24), depth - 1);
+      branch(u, v, angle + 0.12 + rand() * 0.62, length * (0.62 + rand() * 0.24), depth - 1);
+    }
+    if (depth < 3) {
+      for (let i = 0; i < 12; i++) {
+        ctx.fillRect(u + rand() * 16 - 8, v + rand() * 14 - 7, 0.6 + rand() * 2, 0.6 + rand() * 2);
+      }
+    }
+  }
+  ctx.strokeStyle = '#493f32';
+  for (let i = 0; i < 105; i++) {
+    ctx.fillStyle = ['#5b5937', '#454929', '#674e30', '#343f28'][i % 4];
+    branch(rand() * width, 232, rand() * 0.42 - 0.21, 10 + rand() * 31, 7);
+  }
+  for (let x = 0; x < width; x += 3) {
+    const top = 190 + 8 * Math.sin(x * 0.023) + rand() * 14;
+    ctx.fillStyle = ['#404628', '#52552c', '#353d21'][Math.floor(rand() * 3)];
+    ctx.fillRect(x, top, 4, height - top);
+    for (let i = 0; i < 30; i++) ctx.fillRect(x + rand() * 12 - 6, top + rand() * 32 - 13, 2, 2);
+  }
+  const geo = new THREE.PlaneGeometry(1, 1, 256, 1);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const theta = geo.attributes.uv.getX(i) * Math.PI * 2;
+    const r = groundOutlineRadius(theta) - 1.4;
+    const x = r * Math.cos(theta);
+    const z = r * Math.sin(theta);
+    pos.setXYZ(i, x, getGroundHeight(x, z) - 1.6 + geo.attributes.uv.getY(i) * 19, z);
+  }
+  geo.computeVertexNormals();
+  return new THREE.Mesh(
+    geo,
+    new THREE.MeshLambertMaterial({
+      map: canvasTexture(canvas, { anisotropy: 4 }),
+      side: THREE.DoubleSide,
+      alphaToCoverage: true,
+      alphaTest: 0.26
+    })
+  );
+}
+
 export function buildChurchyard(mats: ChurchMats) {
   const g = new THREE.Group();
 
@@ -1635,7 +1726,7 @@ export function buildChurchyard(mats: ChurchMats) {
   groundGeo.computeVertexNormals();
   const ground = new THREE.Mesh(groundGeo, mats.grass);
   ground.receiveShadow = true;
-  g.add(ground);
+  g.add(ground, fieldBoundary());
   g.add(railingGroup);
 
   // 3. Straight E–W footpath through both kissing gates (same trajectory; no turns into the gates)

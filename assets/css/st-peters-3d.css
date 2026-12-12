@@ -160,7 +160,11 @@ body.st-peters-fs-lock {
   display: none;
 }
 
-.st-peters-presets-toggle {
+.st-peters-preset-bar:not(.is-expanded) {
+  width: fit-content;
+}
+
+.st-peters-preset-bar:not(.is-expanded) [data-preset] {
   display: none;
 }
 
@@ -319,14 +323,6 @@ body.st-peters-fs-lock {
 
   .st-peters-preset-bar.is-expanded {
     width: 100%;
-  }
-
-  .st-peters-presets-toggle {
-    display: inline-block;
-  }
-
-  .st-peters-preset-bar:not(.is-expanded) [data-preset] {
-    display: none;
   }
 
   .st-peters-miniplan {

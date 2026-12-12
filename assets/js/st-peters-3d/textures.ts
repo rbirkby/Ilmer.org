@@ -136,24 +136,21 @@ function createRubbleMasonryMaps(cfg: RubbleMasonryConfig, maxAniso: number): Ca
       const cg = v + band.dg;
       const cb = v + band.db;
 
-      const drawPoly = (targetCtx: CanvasRenderingContext2D, fillStyle: string) => {
-        targetCtx.fillStyle = fillStyle;
-        targetCtx.beginPath();
-        const x0 = x + cfg.pad;
-        const y0 = sy + cfg.pad;
-        const x1 = x + sw - cfg.pad;
-        const y1 = sy + sh - cfg.pad;
-        targetCtx.moveTo(x0 + rand() * cfg.cornerTopX, y0 + rand() * cfg.cornerY);
-        targetCtx.lineTo(x1 - rand() * cfg.cornerTopX, y0 + rand() * cfg.cornerY);
-        targetCtx.lineTo(x1 - rand() * cfg.cornerBotX, y1 - rand() * cfg.cornerY);
-        targetCtx.lineTo(x0 + rand() * cfg.cornerBotX, y1 - rand() * cfg.cornerY);
-        targetCtx.closePath();
-        targetCtx.fill();
-      };
-
-      drawPoly(ctx, `rgb(${cr | 0},${cg | 0},${cb | 0})`);
+      const outline = new Path2D();
+      const x0 = x + cfg.pad;
+      const y0 = sy + cfg.pad;
+      const x1 = x + sw - cfg.pad;
+      const y1 = sy + sh - cfg.pad;
+      outline.moveTo(x0 + rand() * cfg.cornerTopX, y0 + rand() * cfg.cornerY);
+      outline.lineTo(x1 - rand() * cfg.cornerTopX, y0 + rand() * cfg.cornerY);
+      outline.lineTo(x1 - rand() * cfg.cornerBotX, y1 - rand() * cfg.cornerY);
+      outline.lineTo(x0 + rand() * cfg.cornerBotX, y1 - rand() * cfg.cornerY);
+      outline.closePath();
+      ctx.fillStyle = `rgb(${cr | 0},${cg | 0},${cb | 0})`;
+      ctx.fill(outline);
       const bv = (cfg.bumpMin + rand() * cfg.bumpSpan) | 0;
-      drawPoly(bctx, `rgb(${bv},${bv},${bv})`);
+      bctx.fillStyle = `rgb(${bv},${bv},${bv})`;
+      bctx.fill(outline);
 
       if (cfg.speckles) {
         const sp = cfg.speckles;
@@ -1183,16 +1180,20 @@ function createGrassTexture(maxAniso: number): THREE.CanvasTexture {
   const ctx = canvas2d(c);
   const rand = mulberry32(3030);
 
-  ctx.fillStyle = '#4e6c32';
+  ctx.fillStyle = '#66793d';
   ctx.fillRect(0, 0, s, s);
 
-  for (let i = 0; i < 4500; i++) {
+  for (let i = 0; i < 24000; i++) {
     const x = rand() * s;
     const y = rand() * s;
     const h = 4 + rand() * 8;
     const t = rand();
     ctx.fillStyle = t < 0.45 ? 'rgba(94,126,54,0.45)' : t < 0.8 ? 'rgba(58,84,34,0.42)' : 'rgba(130,136,68,0.28)';
-    ctx.fillRect(x, y, 2, h);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + 2, y);
+    ctx.lineTo(x + (rand() - 0.5) * 12, y - h);
+    ctx.fill();
   }
   return finishTexture(c, { repeatX: 16, repeatY: 16, srgb: true, maxAniso });
 }
@@ -1473,6 +1474,79 @@ function createDedicationStone1860Maps(maxAniso = 4): CanvasMapPair {
   return { map, bumpMap };
 }
 
+// One mipmapped noise field shared by the exterior finishes. Sample in metres so stains cross
+// UV seams and roof sections, and stay put when static geometry is merged or the camera moves.
+function weatherExterior<T extends Record<string, THREE.Material>>(materials: T, names: (keyof T)[]) {
+  const rand = mulberry32(1465);
+  const noise = new THREE.DataTexture(
+    Uint8Array.from({ length: 256 * 256 }, () => rand() * 256),
+    256,
+    256,
+    THREE.RedFormat
+  );
+  noise.wrapS = noise.wrapT = THREE.RepeatWrapping;
+  noise.magFilter = THREE.LinearFilter;
+  noise.minFilter = THREE.LinearMipmapLinearFilter;
+  noise.generateMipmaps = true;
+  noise.needsUpdate = true;
+
+  for (const name of names) {
+    const mat = materials[name];
+    const finish = name === 'grass' ? 'lawn' : name === 'clayRoof' ? 'tile' : 'stone';
+    mat.customProgramCacheKey = () => 'weather-' + finish;
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uWeather = { value: noise };
+      shader.vertexShader =
+        'varying vec3 vSite;\n' +
+        shader.vertexShader.replace(
+          '#include <project_vertex>',
+          `
+        #include <project_vertex>
+        vec4 sitePoint = vec4(transformed,1.);
+        #ifdef USE_INSTANCING
+          sitePoint = instanceMatrix * sitePoint;
+        #endif
+        vSite = (modelMatrix * sitePoint).xyz;
+      `
+        );
+      shader.fragmentShader =
+        `
+        varying vec3 vSite;
+        uniform sampler2D uWeather;
+        float stain(vec2 p) { return texture2D(uWeather, p / 256.).r - .5; }
+      ` +
+        shader.fragmentShader.replace(
+          '#include <color_fragment>',
+          `
+        #include <color_fragment>
+        vec2 site = vSite.xz + vec2(.63, .91) * vSite.y;
+        float patchiness = stain(site * .57)*.65 + stain(site*1.8)*.36 + stain(site*5.3)*.24;
+        float grain = stain(site*16.)*.37 + stain(site*61.)*.53 + stain(site*198.)*.6;
+        ${
+          finish === 'lawn'
+            ? `
+          float dry = smoothstep(-.2,.32,patchiness + .5*grain + .45*stain(site*.16));
+          diffuseColor.rgb *= mix(vec3(.57,.65,.69),vec3(2.45,1.8,1.24),dry) * (1. + grain);
+        `
+            : finish === 'tile'
+              ? `
+          float moss = smoothstep(-.08,.27,patchiness + .45*grain + .63*stain(site*.24));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.135,.076,.048),.43);
+          diffuseColor.rgb *= mix(vec3(.94,1.12,1.26),vec3(.23,.42,.45),moss) * (1. + grain);
+        `
+              : `
+          float damp = 1. - smoothstep(.0,.65,vSite.y + .35*patchiness + .21*grain);
+          float streak = stain(vec2(vSite.x+vSite.z, vSite.y*.11)*9.);
+          diffuseColor.rgb *= (1. + patchiness*.56 + grain*.94 + streak*.14)
+            * mix(vec3(1.),vec3(.44,.49,.35),damp);
+        `
+        }
+      `
+        );
+    };
+  }
+}
+
 export function createMaterials(renderer: THREE.WebGLRenderer) {
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
@@ -1520,7 +1594,7 @@ export function createMaterials(renderer: THREE.WebGLRenderer) {
   quarryMaps.map.repeat.set(1, 1);
   quarryMaps.bumpMap.repeat.set(1, 1);
 
-  return {
+  const materials = {
     stoneWall: new THREE.MeshStandardMaterial({
       map: stoneMaps.map,
       bumpMap: stoneMaps.bumpMap,
@@ -1562,8 +1636,10 @@ export function createMaterials(renderer: THREE.WebGLRenderer) {
       metalness: 0.08
     }),
     stoneCapDark: new THREE.MeshStandardMaterial({
-      color: 0x76746c,
+      color: 0xcac5b6,
       map: ashlarMaps.map,
+      bumpMap: ashlarMaps.bumpMap,
+      bumpScale: 0.035,
       roughness: 0.94
     }),
     clayRoof: new THREE.MeshStandardMaterial({
@@ -1825,6 +1901,44 @@ export function createMaterials(renderer: THREE.WebGLRenderer) {
       opacity: 0.65
     })
   };
+  // A single transparent pass preserves face orientation for the exterior glazing shader.
+  materials.glassClear.forceSinglePass = true;
+  // Window inserts face into the church. Outside, only a little transmitted light
+  // escapes the nave, with more sky reflected at grazing angles.
+  for (const pane of [
+    materials.glassClear,
+    materials.glassSower,
+    materials.glassEast,
+    materials.glassNorthNave,
+    materials.glassWilson
+  ]) {
+    pane.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `
+        if (!gl_FrontFacing) {
+          float grazing = pow(1. - clamp(dot(normal, normalize(vViewPosition)),0.,1.), 5.);
+          outgoingLight = outgoingLight * .043 + vec3(.012,.021,.032) * (.55 + 5. * grazing);
+        }
+        #include <opaque_fragment>
+      `
+      );
+    };
+  }
+  weatherExterior(materials, [
+    'stoneWall',
+    'stoneWallWestLower',
+    'stoneWallWestUpper',
+    'ashlar',
+    'ashlarWarm',
+    'stoneCapDark',
+    'clayRoof',
+    'weatherboard',
+    'weatherboardWide',
+    'shingles',
+    'grass'
+  ]);
+  return materials;
 }
 
 export type ChurchMaterials = ReturnType<typeof createMaterials>;
@@ -2001,6 +2115,7 @@ export function createPlainGlazingMaterial(stainedMat: THREE.MeshStandardMateria
   ctx.putImageData(data, 0, 0);
   const tex = canvasTexture(c, { anisotropy: sourceMap.anisotropy });
   mat = stainedMat.clone();
+  mat.onBeforeCompile = stainedMat.onBeforeCompile;
   mat.map = tex;
   mat.emissiveMap = tex;
   mat.emissiveIntensity = stainedMat.emissiveIntensity * 0.75;

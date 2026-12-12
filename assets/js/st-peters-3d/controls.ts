@@ -33,8 +33,8 @@ export const CAMERA_PRESETS: Record<string, CameraPreset> = {
   'exterior-south': {
     label: 'South Elevation',
     group: 'Exterior',
-    pos: [0.2, 6.4, 24.5],
-    target: [0.2, 7.8, 0.0],
+    pos: [-4.5, 2.1, 25.5],
+    target: [0.4, 7.6, 0.0],
     cutaway: false,
     doorsOpen: false
   },
@@ -136,7 +136,7 @@ export function createCameraController(camera: THREE.PerspectiveCamera, domEleme
   orbit.maxPolarAngle = Math.PI * 0.72;
   orbit.minDistance = 0.42;
   orbit.maxDistance = 42;
-  orbit.target.set(...CAMERA_PRESETS['exterior-nw'].target);
+  orbit.target.set(...CAMERA_PRESETS['exterior-south'].target);
 
   let mode = 'orbit'; // 'orbit' | 'walk'
   let transition: {

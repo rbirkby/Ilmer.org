@@ -35,7 +35,7 @@ if (stage) {
   renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true;
   renderer.localClippingEnabled = true; // the bell ropes' spare length is clipped at the ceiling
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   // Performance switches for comparing before & after: ?stats shows the overlay, &nomerge keeps every mesh
   // separate, &liveshadows redraws the sun's shadow map every frame as before
   const perfParams = new URLSearchParams(window.location.search);
@@ -50,7 +50,7 @@ if (stage) {
   scene.fog = fog;
 
   const camera = new THREE.PerspectiveCamera(48, initialW / initialH, 0.08, 220);
-  const openingPos = CAMERA_PRESETS['exterior-nw'].pos;
+  const openingPos = CAMERA_PRESETS['exterior-south'].pos;
   camera.position.set(openingPos[0], openingPos[1], openingPos[2]);
 
   // Sky & Lighting Rig
@@ -72,7 +72,8 @@ if (stage) {
   sunLight.shadow.camera.right = 40;
   sunLight.shadow.camera.top = 40;
   sunLight.shadow.camera.bottom = -40;
-  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.radius = 2.2;
+  sunLight.shadow.bias = -0.00018;
   sunLight.shadow.normalBias = 0.02;
   scene.add(sunLight);
 
@@ -99,7 +100,7 @@ if (stage) {
   scene.add(atmosphere.group);
 
   const controller = createCameraController(camera, renderer.domElement);
-  controller.goToPreset('exterior-nw', undefined);
+  controller.goToPreset('exterior-south', undefined);
 
   const state = {
     cutaway: false,
@@ -111,7 +112,7 @@ if (stage) {
     mainDoorAnim: 0,
     lighting: 'autumn' as MoodKey,
     era: 'today' as 'today' | '1900',
-    activePreset: 'exterior-nw' as string | null,
+    activePreset: 'exterior-south' as string | null,
     ringBellsAt: null as number | null // elapsed time at which the tour sets the bells ringing
   };
 
@@ -133,12 +134,12 @@ if (stage) {
   };
   const LIGHTING_MOODS: Record<MoodKey, LightingMood> = {
     autumn: {
-      sunPos: [-16, 15, 20],
+      sunPos: [-20, 13, 16],
       sunColor: 0xfff1d6,
       sunInt: 2.55,
       hemiSky: 0xbcd8f5,
       hemiGround: 0x5c6b48,
-      hemiInt: 0.74,
+      hemiInt: 1.03,
       skyTop: 0x2a64b5,
       skyHorizon: 0xc8dcf0,
       fogColor: 0xc4d8eb,
@@ -764,7 +765,7 @@ if (stage) {
     else if (e.code === 'KeyT') toggleChurchTour();
     else if (e.code === 'Escape' && fullscreen.isPseudoFullscreen()) fullscreen.exit();
     else if (e.code === 'Escape' && controller.isTouring()) controller.stopTour(false);
-    else if (e.code === 'KeyR') selectPreset('exterior-nw');
+    else if (e.code === 'KeyR') selectPreset('exterior-south');
     else if (e.code === 'KeyY') setEra(state.era === '1900' ? 'today' : '1900');
   });
 
