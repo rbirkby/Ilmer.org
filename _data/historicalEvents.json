@@ -2088,6 +2088,13 @@
     "labels": ["birth", "person"]
   },
   {
+    "date": "25 Mar. 1885",
+    "title": "The parish of Ilmer gained land from Kingsey",
+    "description": "An unpopulated detached area of land was transferred from the parish of Kingsey to the parish of Ilmer.",
+    "references": ["https://www.ukbmd.org.uk/reg/districts/wycombe.html"],
+    "labels": ["government"]
+  },
+  {
     "date": "13 May 1886",
     "title": "Death of Rev W.E Partridge",
     "description": "Rev W.E Partridge dies aged 77, leaving an estate valued at £3,482.",
@@ -2109,20 +2116,6 @@
     "labels": ["farm", "property"]
   },
   {
-    "date": "20 Dec. 1886",
-    "title": "Death of David Goodchild",
-    "description": "David Goodchild, farmer, dies of a heart attack aged 55. He was the father of Albert, Ernest, and Thomas Goodchild leaving them orphaned as his wife died the previous year.",
-    "references": ["Bucks Herald, 1 Jan 1887", "[1881 census](/census/1881/)"],
-    "labels": ["death", "farm", "person", "property"]
-  },
-  {
-    "date": "24 Dec. 1886",
-    "title": "Burial of David Goodchild",
-    "description": "David Goodchild was buried. He was the father of Albert, Ernest, and Thomas Goodchild leaving them orphaned as his wife died the previous year.",
-    "references": ["[Registers and Records of St Peters](/history/parish-records), Rex Kidd, Dec 1982"],
-    "labels": ["death", "person"]
-  },
-  {
     "date": "5 Jul. 1886",
     "title": "Lockington Freehold for Sale",
     "description": "Lockington freehold property was to be sold. [Lockington](/history/lockington) is the nearby abandoned hamlet and home for many years of the Ilmer Hermit. It is now known as Hermit's Wood.",
@@ -2135,6 +2128,20 @@
     "description": "Mr Read, farmer, was at Manor Farm.",
     "references": ["Bucks Advertiser & Aylesbury News, 11 Sep 1886"],
     "labels": ["farm", "manor", "property"]
+  },
+  {
+    "date": "20 Dec. 1886",
+    "title": "Death of David Goodchild",
+    "description": "David Goodchild, farmer, dies of a heart attack aged 55. He was the father of Albert, Ernest, and Thomas Goodchild leaving them orphaned as his wife died the previous year.",
+    "references": ["Bucks Herald, 1 Jan 1887", "[1881 census](/census/1881/)"],
+    "labels": ["death", "farm", "person", "property"]
+  },
+  {
+    "date": "24 Dec. 1886",
+    "title": "Burial of David Goodchild",
+    "description": "David Goodchild was buried. He was the father of Albert, Ernest, and Thomas Goodchild leaving them orphaned as his wife died the previous year.",
+    "references": ["[Registers and Records of St Peters](/history/parish-records), Rex Kidd, Dec 1982"],
+    "labels": ["death", "person"]
   },
   {
     "date": "31 Dec. 1886",
