@@ -2060,18 +2060,18 @@
     "labels": ["farm", "land", "manor", "property"]
   },
   {
+    "date": "7 Mar. 1885",
+    "title": "Birth of Charles Belgrove",
+    "description": "Charles Belgrove was born. Later in life, following a disagreement with his father, he would become known as the Ilmer Hermit.",
+    "references": ["Birth registration entry, GRO, 7 May 1885"],
+    "labels": ["birth", "person"]
+  },
+  {
     "date": "12 Dec. 1885",
     "title": "Death of Elizabeth Goodchild",
     "description": "Elizabeth, wife of David Goodchild, farmer, dies of 'fatty degeneration of the heart'. ",
     "references": ["Bucks Herald, 26 Dec 1885"],
     "labels": ["death", "farm", "person", "property"]
-  },
-  {
-    "date": "1885",
-    "title": "David Goodchild at The Old Vicarage",
-    "description": "David Goodchild was living at The Old Vicarage. He was the father of Albert, Ernest, and Thomas Goodchild.",
-    "references": ["1885 Electoral Register"],
-    "labels": ["church", "person"]
   },
   {
     "date": "23 Dec. 1885",
@@ -2081,14 +2081,14 @@
     "labels": ["death"]
   },
   {
-    "date": "7 Mar. 1885",
-    "title": "Birth of Charles Belgrove",
-    "description": "Charles Belgrove was born. Later in life, following a disagreement with his father, he would become known as the Ilmer Hermit.",
-    "references": ["Birth registration entry, GRO, 7 May 1885"],
-    "labels": ["birth", "person"]
+    "date": "1885",
+    "title": "David Goodchild at The Old Vicarage",
+    "description": "David Goodchild was living at The Old Vicarage. He was the father of Albert, Ernest, and Thomas Goodchild.",
+    "references": ["1885 Electoral Register"],
+    "labels": ["church", "person"]
   },
   {
-    "date": "25 Mar. 1885",
+    "date": "25 Mar. 1886",
     "title": "The parish of Ilmer gained land from Kingsey",
     "description": "An unpopulated detached area of land was transferred from the parish of Kingsey to the parish of Ilmer.",
     "references": ["https://www.ukbmd.org.uk/reg/districts/wycombe.html"],
