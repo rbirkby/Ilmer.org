@@ -1,0 +1,64 @@
+{% assign serviceCollectionNames = serviceCollections | split: "," %}
+{% assign chart = collections | parishServiceTimeline: serviceCollectionNames, serviceStartYear, serviceEndYear, serviceRole %}
+<section class="archive-card parish-service">
+  <div class="archive-card__heading">
+    <h2 id="parish-service-heading">{{ serviceHeading | default: "Parish service timeline" }}</h2>
+  </div>
+  <p id="parish-service-note">
+    {{ serviceNote }}
+    Lines show years documented in the records, not necessarily full terms. Gaps mean the year is not documented here{% if chart.hasGaps %}; grey columns mark years with no records at all{% endif %}.
+    Select a line to read the first source in that stretch. Scroll sideways to see more years if needed.
+  </p>
+  {% if chart.showsLegend %}
+    <p class="parish-service__legend">
+      {% if chart.legend.office %}<span class="parish-service__key"></span> Councillor or other office{% endif %}
+      {% if chart.legend.chair %}<span class="parish-service__key parish-service__key--chair"></span> Chair{% endif %}
+      {% if chart.legend.clerk %}<span class="parish-service__key parish-service__key--clerk"></span> Clerk{% endif %}
+    </p>
+  {% endif %}
+  <div
+    class="parish-service__scroll"
+    role="region"
+    aria-labelledby="parish-service-heading"
+    aria-describedby="parish-service-note"
+    tabindex="0">
+    <table class="parish-service__table" style="--service-years: {{ chart.count }}; --service-gaps: {{ chart.gapBackground }}">
+      <thead>
+        <tr>
+          <th scope="col">Name and role</th>
+          <th scope="col">
+            <span class="sr-only">Documented years</span>
+            <div class="parish-service__track" aria-hidden="true">
+              {% for tick in chart.ticks %}
+                <span class="parish-service__year" style="--position: {{ tick.position }}%">{{ tick.year }}</span>
+              {% endfor %}
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in chart.rows %}
+          <tr>
+            <th scope="row">
+              {{ row.name | escape }}
+              <span class="parish-service__role">{{ row.role | escape }}</span>
+              <span class="parish-service__dates">{{ row.dates }}</span>
+            </th>
+            <td>
+              <div class="parish-service__track">
+                {% for period in row.periods %}
+                  <a
+                    class="parish-service__bar{% if period.kind != "office" %} parish-service__bar--{{ period.kind }}{% endif %}"
+                    href="{{ period.url | sitePath }}"
+                    style="--position: {{ period.start }}%; --length: {{ period.width }}%"
+                    title="{{ period.role | escape }} {{ period.label }}"
+                    aria-label="{{ row.name | escape }}, {{ period.role | escape }}, {{ period.label }}: read the first source"></a>
+                {% endfor %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>

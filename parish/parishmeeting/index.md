@@ -11,4 +11,6 @@ collectionName: 'parishmeetings'
 subjectBasePath: '/parish/parishmeeting/subject/'
 featured: '1934-03-05'
 hideSearch: true
+serviceCollections: parishmeetings
+serviceNote: 'Selected parish councillors and officers named in parish meeting records.'
 ---

@@ -11,4 +11,6 @@ collectionName: 'minutes'
 subjectBasePath: '/parish/parishcouncil/subject/'
 featured: '1934-04-16'
 hideSearch: true
+serviceCollections: minutes
+serviceNote: 'Selected councillors, chairs and clerks named in the council minutes.'
 ---

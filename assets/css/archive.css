@@ -278,6 +278,7 @@ main.archive {
 
 .archive-panels,
 .archive-subjects,
+.parish-service,
 .archive-link-card,
 .subject-list,
 .census-list,
@@ -291,7 +292,8 @@ main.archive {
 }
 
 .archive-panels,
-.archive-subjects {
+.archive-subjects,
+.parish-service {
   max-width: var(--archive-max);
   margin: 0 auto;
 }
@@ -336,6 +338,152 @@ main.archive .archive-card {
     color: var(--archive-green);
     font-variant: small-caps;
   }
+}
+
+.parish-service {
+  --parish-service-clerk: #3f5f8a;
+  margin: 2rem auto;
+  width: min(92%, var(--archive-max));
+
+  & p {
+    max-width: 72ch;
+    font-size: 1.4rem;
+    line-height: 1.6;
+  }
+}
+
+.parish-service__scroll {
+  --service-gap: rgb(0 0 0 / 3%);
+  overflow-x: auto;
+  border: 1px solid var(--archive-border);
+  border-radius: 0.5rem;
+  --name-width: clamp(10rem, 29vw, 18rem);
+  scroll-padding-inline-start: var(--name-width);
+}
+
+main.archive .parish-service__table {
+  width: 100%;
+  min-width: calc(var(--name-width) + max(34rem, var(--service-years) * 1.2rem));
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: visible;
+  font-size: 1.3rem;
+  text-align: left;
+
+  & th,
+  & td {
+    padding: 0.6rem;
+    border: 0;
+    border-bottom: 1px solid var(--archive-border);
+  }
+
+  & th {
+    color: var(--archive-ink);
+  }
+
+  & th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: var(--name-width);
+    overflow-wrap: anywhere;
+    background: var(--archive-card);
+    border-inline-end: 1px solid var(--archive-border);
+  }
+
+  & thead th {
+    background: var(--archive-cream);
+
+    &:first-child {
+      background: var(--archive-cream);
+    }
+  }
+
+  & td,
+  & thead th:last-child {
+    padding-inline: 2.2rem;
+    /* Shade undocumented years from the top of each cell to the bottom, aligned with the year track. */
+    background-image: var(--service-gaps);
+    background-origin: content-box;
+    background-clip: border-box;
+    background-position: 0 -1rem;
+    background-size: 100% 100vh;
+    background-repeat: no-repeat;
+  }
+
+  & td .parish-service__track {
+    background-image: linear-gradient(to right, var(--archive-border) 1px, transparent 1px);
+    background-size: calc(100% / var(--service-years)) 100%;
+  }
+}
+
+.parish-service__role,
+.parish-service__dates {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.parish-service__track {
+  position: relative;
+  height: 2.5rem;
+}
+
+.parish-service__year {
+  position: absolute;
+  top: 50%;
+  left: var(--position);
+  transform: translate(-50%, -50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.parish-service__bar {
+  position: absolute;
+  inset-block: 0;
+  left: var(--position);
+  width: var(--length);
+  border-radius: 0.3rem;
+  background: linear-gradient(var(--archive-green), var(--archive-green)) center / 100% 0.6rem no-repeat;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1rem;
+  }
+}
+
+.parish-service__bar--chair {
+  background-image: linear-gradient(var(--archive-highlight), var(--archive-highlight));
+}
+
+.parish-service__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.parish-service__key {
+  width: 2.4rem;
+  height: 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--archive-green);
+
+  &:not(:first-child) {
+    margin-inline-start: 1.2rem;
+  }
+}
+
+.parish-service__key--chair {
+  background: var(--archive-highlight);
+}
+
+.parish-service__bar--clerk {
+  background-image: linear-gradient(var(--parish-service-clerk), var(--parish-service-clerk));
+}
+
+.parish-service__key--clerk {
+  background: var(--parish-service-clerk);
 }
 
 .archive-featured {

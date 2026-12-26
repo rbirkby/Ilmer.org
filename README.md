@@ -252,6 +252,20 @@ the roads the page draws. A bounding-box test skips road triangles that cannot
 touch a crown. The page checks the file's hashes of `ilmer-trees.json` and
 `ilmer-terrain.json` and refuses to start if they have drifted.
 
+## Parish service timelines
+
+Record service evidence in the front matter of the minute that documents it, listing people under their documented roles:
+
+```yaml
+offices:
+  Chair: ['William Arthur Walker']
+  Clerk: ['Robert Bailey']
+```
+
+Use a consistent name when the records establish that two spellings or initials refer to the same person. Add a role only when the minute gives evidence for it; a name in the minutes does not by itself establish a role. The chart combines consecutive documented years and links each line to the first source in that stretch. A councillor who also chaired shares one row, with chair years (including acting chair) in orange and councillor years in green.
+
+Archive indexes opt in with `serviceCollections`, a comma-separated list of the Eleventy collections to read, such as `minutes`. The charity ledger uses the Ilmer Parish Meeting records within the ledger's date range for context, not as a list of trustees.
+
 ## Stylesheets
 
 All stylesheet links live in [_includes/head.liquid](_includes/head.liquid) and local CSS uses the `cacheBust` filter.

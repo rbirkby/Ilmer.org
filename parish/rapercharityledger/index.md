@@ -16,4 +16,9 @@ eventNounSingular: 'account'
 eventNounPlural: 'accounts'
 itemsAreAnnual: true
 hideSearch: true
+serviceCollections: ilmerparishmeetings
+serviceHeading: 'Ilmer parish service during the ledger years'
+serviceNote: 'The ledger is an account book, not a list of trustees. This timeline shows Ilmer Parish Meeting chairs recorded during the same years; it does not indicate charity service.'
+serviceStartYear: 1888
+serviceEndYear: 1913
 ---

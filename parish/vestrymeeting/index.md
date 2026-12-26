@@ -10,4 +10,7 @@ placeName: 'Ilmer'
 collectionName: 'vestrymeetings'
 subjectBasePath: '/parish/vestrymeeting/subject/'
 hideSearch: true
+serviceCollections: vestrymeetings
+serviceHeading: 'Vestry officers timeline'
+serviceNote: 'Churchwardens, vestry clerks and Parochial Church Council secretaries, rather than civil parish councillors.'
 ---

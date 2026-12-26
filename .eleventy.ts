@@ -16,6 +16,7 @@ import { tableScroll } from './plugins/table-scroll.ts';
 import { censusOccupations } from './plugins/census-occupations.ts';
 import { censusAgePyramid } from './plugins/census-age-pyramid.ts';
 import { yearBarChart } from './plugins/year-bar-chart.ts';
+import { parishServiceTimeline } from './plugins/parish-service-timeline.ts';
 import { medianAge } from './plugins/median-age.ts';
 import { regnalYears } from './plugins/regnal-years.ts';
 
@@ -234,6 +235,7 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter('tableScroll', tableScroll);
   /** Bar-chart geometry for event counts per year, zero-filled across the full year range. */
   eleventyConfig.addFilter('yearBarChart', yearBarChart);
+  eleventyConfig.addFilter('parishServiceTimeline', parishServiceTimeline);
   eleventyConfig.addFilter('medianAge', medianAge);
   eleventyConfig.addFilter('regnalYears', regnalYears);
   /**

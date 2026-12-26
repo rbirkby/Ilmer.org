@@ -11,4 +11,6 @@ collectionName: 'ilmerparishmeetings'
 subjectBasePath: '/parish/ilmerparishmeeting/subject/'
 featured: '1894-12-04'
 hideSearch: true
+serviceCollections: ilmerparishmeetings
+serviceNote: 'Chairs and the clerk of the Ilmer Parish Meeting, before Ilmer joined Longwick.'
 ---

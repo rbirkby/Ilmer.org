@@ -90,5 +90,11 @@
       , href: "/parish/councillors/" %}
   </div>
 
+  {% render "parish-service-timeline"
+    , collections: collections
+    , serviceCollections: "ilmerparishmeetings,minutes,parishmeetings"
+    , serviceHeading: "Parish clerks timeline"
+    , serviceNote: "Clerks recorded in the Ilmer and Longwick-cum-Ilmer minutes. See each archive for its own timeline."
+    , serviceRole: "Clerk" %}
 </main>
 {% render "footer" %}
