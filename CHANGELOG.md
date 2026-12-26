@@ -6,6 +6,7 @@ Generated automatically from [Conventional Commits](https://www.conventionalcomm
 
 ### Features
 
+- Parish Service Timeline ([8569dfe](https://github.com/rbirkby/Ilmer.org/commit/8569dfe77c9cc982d249c389a92f7b082bcc7340))
 - amalgamation of land ([b4a8805](https://github.com/rbirkby/Ilmer.org/commit/b4a88052be232725571ba6119145923bd3e7b1c1))
 - 3D church reconstruction photorealism ([0a0ae3f](https://github.com/rbirkby/Ilmer.org/commit/0a0ae3f596ca82f83e202b4d059107fdededcf7c))
 - Timeline events ([273b99c](https://github.com/rbirkby/Ilmer.org/commit/273b99ccdb47cb390ce0cf2ce8c486d367ccbef2))
