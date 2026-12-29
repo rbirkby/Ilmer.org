@@ -120,6 +120,20 @@ main.archive.timeline::before {
       display: none;
     }
 
+    &:has(.timeline-context) {
+      --timeline-icon-border: #865919;
+    }
+
+    .timeline-context {
+      display: inline-block;
+      padding: 0.2em 0.6em;
+      border-radius: 0.3em;
+      background: #f6ebd4;
+      color: #704713;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
     /* Linked from "On these days in Ilmer": land clear of the top edge and flash the card */
     scroll-margin-top: 20vh;
 

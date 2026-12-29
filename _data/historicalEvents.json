@@ -51,6 +51,15 @@
     "labels": ["document", "inheritance", "manor"]
   },
   {
+    "date": "1215",
+    "title": "Thame receives a market charter",
+    "description": "Thame received a royal charter for its market. A Tuesday market was already being held there in the late twelfth century. Villagers from Ilmer may have taken produce to Thame for sale and bought supplies for the week ahead.",
+    "references": [
+      "[Thame Historical Society, A brief history of Thame](https://www.thamehistoricalsociety.org.uk/about/)"
+    ],
+    "labels": ["economy", "community", "historical context"]
+  },
+  {
     "date": "1217",
     "title": "Carucage tax",
     "description": "Henry III imposes the [medieval land tax](/history/carucage-1217/), charged at 3 shillings per hide (a unit of land area), assessing Ilmer and Aston at 35 s. 0 d.",
@@ -145,6 +154,16 @@
     "labels": ["church", "economy", "person"]
   },
   {
+    "date": "March–July 1252",
+    "title": "The Great Drought",
+    "description": "Little rain fell from March to July. Matthew Paris, a monk at St Albans, described grass so dry that it crumbled to dust in the hand. If Ilmer’s meadows dried out in the same way, livestock would have had less to graze and villagers less hay to put by for winter.",
+    "references": [
+      "Matthew Paris, [English History, vol. II, 1252](https://www.melocki.org.uk/paris/History2.html)",
+      "Kathleen Pribyl, [A survey of the impact of summer droughts in southern and eastern England, 1200–1700](https://cp.copernicus.org/articles/16/1027/2020/)"
+    ],
+    "labels": ["weather", "farm", "historical context"]
+  },
+  {
     "date": "1255",
     "title": "Land Held by Royal Service",
     "description": "Ilmer is mentioned in the Bucks Hundred Rolls (Rotuli Hundredorum), within the Ixhill (Hickeshulle) Hundred (later combined into the Ashendon Hundred), as being held by John son of Bernard by serjeanty, a form of land tenure requiring personal service to the king, which in this case was the keeping of his goshawks. \n > Iṫ Eston & Hylmere Joħ fił Bernarđ tenet illas de d̄no Rege ꝑ serganciā ad custodiend' osturcos suos nicħ aliud facit d̄no Reg' & d̄ns Rex ħt custodiā de ħedibʒ suis.\n\n> D' sergancijs. Dicūt q' Joħs fił Bernard' tenet per serganciā ESTON & HILMERE Et Albreda de Jarpenwile amita sua dedit in villa de HILMERE j virgatam t̃re in puram elemosinā priorisse de Stodleya Et Roƀ Picoth tenet dim' hidā t̃re de dono ante-cessor' Joħis fił Bernardi & Walť le Orpede tenet j virgatā t̃re de dono Rađ fił Bernard & Wiłłs Spareue tenet dim' virgatā t̃re de eadē sergantia Et heres Nicħ de la Rose tenet qªrtam ptem uniꝰ virgate t̃re de eadem Hug' Niger tenet iiij acªs & dim' de eađ.\n\n In English, this reads \n > Likewise, Aston and Ilmere: John son of Bernard holds them from the lord King by serjeanty to keep his goshawks; he does nothing else for the lord King, and the lord King has the wardship of his heirs.\n\n> Concerning serjeanties. They say that John son of Bernard holds by serjeanty ASTON and ILMER. And Albreda de Jarpenville, his aunt, gave in the vill of ILMER 1 virgate of land in pure alms to the prioress of Studley. And Robert Picoth holds half a hide of land of the gift of the ancestor of John son of Bernard. And Walter le Orpede holds 1 virgate of land of the gift of Ralph son of Bernard. And William Spareue holds half a virgate of land of the same serjeanty. And the heir of Nicholas de la Rose holds a fourth part [a quarter] of one virgate of land of the same. Hugh Niger holds 4 acres and a half of the same.",
@@ -223,6 +242,16 @@
     "labels": ["church", "economy", "person"]
   },
   {
+    "date": "10 September 1295",
+    "title": "Haddenham’s short-lived market",
+    "description": "Edward I granted the prior and convent of Rochester the right to hold a Thursday market at Haddenham. The Bishop of Lincoln objected to competition with his market at Thame and the charter was withdrawn in 1302. For a few years, Ilmer farmers may have had a choice of two nearby markets for their produce.",
+    "references": [
+      "[Gazetteer of Markets and Fairs to 1516, Buckinghamshire – Haddenham](https://archives.history.ac.uk/gazetteer/bucks.html)",
+      "[Buckinghamshire Historic Towns Assessment, Haddenham](https://buckinghamshire-gov-uk.s3.amazonaws.com/documents/haddenham-final-report.pdf#page=74)"
+    ],
+    "labels": ["economy", "farm", "historical context"]
+  },
+  {
     "date": "Abt 5 Sep. 1306",
     "title": "Death of Ralph Fitz-Bernard",
     "description": "Ralph Fitz-Bernard, son of John, grandson of Ralph, dies while holding the title to the manor of Ilmer. Ralph's son John had pre-deceased him in 1297. And so his heir was John's son, Ralph's grandson, Thomas (b 1288, d 1322, wife Bona). The manor along with Aston was assigned to his widow Agatha in dower. \n> RALPH SON OF BERNARD alias FIZ BERNARD. \n> Writ, 10 Sept. 34 Edw. I.\n> Inq. made at Aston Bernard, 9 Oct. 34 Edw. I.\n> Ilmere. The manor with Aston, a member of the same, (very full extent given with names of tenants) held of the king in chief by service of being marshal of the king's hawks or finding another in his place to execute the said office. Thomas son of John son of Bernard, aged 18 and more, is his next heir",
@@ -257,6 +286,16 @@
     "labels": ["property"]
   },
   {
+    "date": "c. 11 May 1315",
+    "title": "Heavy rains precede the Great Famine",
+    "description": "Torrential rain began in England around Whitsun and continued into October. Successive harvest failures across northern Europe led to the Great Famine of 1315–1317. Grain prices rose sharply as yields fell in 1315 and 1316. If the harvest failed in Ilmer, families may have had to choose between eating their remaining grain and saving seed for the next sowing.",
+    "references": [
+      "Sandra Raban (ed.), [The Accounts of Godfrey of Crowland, Abbot of Peterborough 1299–1321](https://www.northamptonshirerecordsociety.org.uk/pdf/volume-45/vol-45-abbot-godfrey.pdf#page=36)",
+      "[Wales and the Great Famine of the early fourteenth century](https://pure.aber.ac.uk/ws/portalfiles/portal/25803566/Wales_and_the_Great_Famine_of_the_early_fourteenth_century_Schofield_.pdf#page=2)"
+    ],
+    "labels": ["farm", "weather", "economy", "historical context"]
+  },
+  {
     "date": "25 Nov. 1315",
     "title": "Manor Sold to Blacket",
     "description": "Thomas Fitz-Bernard sells the estate of Adynton', Ilmere and Aston' Bernard to John Blacket (or Blaket) but only to take posession once Thomas' wife Agatha had died. She died 1 Feb. 1333/4.",
@@ -266,6 +305,16 @@
       "[CP 25/1/18/68](https://www.medievalgenealogy.org.uk/fines/abstracts/CP_25_1_18_68.shtml)"
     ],
     "labels": ["manor", "property"]
+  },
+  {
+    "date": "Easter 1319",
+    "title": "The Great Cattle Pestilence",
+    "description": "A cattle disease was recorded in Essex around Easter 1319 and spread north and west. During 1319 and 1320 it killed an estimated 62 per cent of cattle in England and Wales. A family in Ilmer that lost its oxen might have struggled to plough its land or cart grain. The [Ilmer custumal of 1337/38](/history/custumal/) later recorded that some tenants had to provide a cart, four beasts and a man for the lord of the manor.",
+    "references": [
+      "[Agricultural History Review, vol. 57, on the spread of cattle disease from Essex](https://www.bahs.org.uk/AGHR/VOLUMES/AGHR57.pdf#page=188)",
+      "Philip Slavin, [The Great Bovine Pestilence and its economic and environmental consequences in England and Wales, 1318–50](https://www.stir.ac.uk/research/hub/publication/1474461)"
+    ],
+    "labels": ["farm", "disease", "historical context"]
   },
   {
     "date": "Dec. 1322",
@@ -469,7 +518,7 @@
     "title": "Black Death",
     "description": "The Black Death reaches England, killing a large proportion of the population. Ilmer and surrounding communities would have suffered severe loss of life, labour shortages and lasting social and economic disruption.",
     "references": [],
-    "labels": ["disease"]
+    "labels": ["disease", "historical context"]
   },
   {
     "date": "18 Feb. 1348/49",
@@ -883,6 +932,15 @@
     "labels": ["taxation"]
   },
   {
+    "date": "1523",
+    "title": "A market and two fairs for Princes Risborough",
+    "description": "Henry VIII granted the people of Princes Risborough the right to hold a market and two fairs. Trading there already had a long history. The fairs may have drawn buyers and sellers from Ilmer along the road linking Risborough and Thame.",
+    "references": [
+      "[Buckinghamshire Historic Towns Assessment, Princes Risborough](https://buckinghamshire-gov-uk.s3.amazonaws.com/documents/princes-risborough-final-report.pdf)"
+    ],
+    "labels": ["economy", "community", "historical context"]
+  },
+  {
     "date": "1534",
     "title": "Church Surveyed for Royal Taxation",
     "description": "During the Reformation, the General Ecclesiastical Survey (Valor Ecclesiasticus) was conducted to determine taxes payable to Henry VIII instead of the Pope. It recorded the annual deductions for the Ilmer rectory pension at 6 shillings 8 pence, with a free rent of 2 pence.",
@@ -923,6 +981,15 @@
       "[The history and antiquities of the county of Buckingham, Vol 1](https://archive.org/details/historyantiquiti01lips/page/n167/mode/2up), G Lipscomb, 1847"
     ],
     "labels": ["death", "manor", "marriage", "person", "property"]
+  },
+  {
+    "date": "July 1549",
+    "title": "Rebels gather at Thame",
+    "description": "During the Oxfordshire and Buckinghamshire rising, rebels assembled at Thame and other market towns, drawing support from surrounding villages. News of the rising may have reached Ilmer through travellers on the road from Thame to Princes Risborough. No Ilmer participant has been identified.",
+    "references": [
+      "[Jones, University of Warwick doctoral thesis (2003), discussion of the 1549 rising](https://wrap.warwick.ac.uk/id/eprint/1246/1/WRAP_THESIS_Jones_2003.pdf#page=243)"
+    ],
+    "labels": ["community", "politics", "historical context"]
   },
   {
     "date": "14 Dec. 1551",
@@ -1169,7 +1236,7 @@
     "title": "Death of John Hampden",
     "description": "John Hampden died in Thame aged 48. His body was buried on June 25th at Great Hampden. Some speculate that the funeral procession may have passed through Ilmer.",
     "references": [],
-    "labels": ["death", "person"]
+    "labels": ["death", "person", "historical context"]
   },
   {
     "date": "1646",
@@ -1429,6 +1496,17 @@
     "labels": ["land"]
   },
   {
+    "date": "Late December 1739",
+    "title": "The Great Frost and rising wheat prices",
+    "description": "A severe frost set in around Christmas and lasted well into 1740. The price of wheat rose sharply that year. Ilmer households buying bread may have struggled to afford it. The [burial register](/history/st-peters-burials/) records 19 burials in 1741, but no link between these deaths and the food shortages has been established.",
+    "references": [
+      "[Rimbault’s account of the frost of 1739–40 on the Thames](https://www.thames.me.uk/rimbault.htm)",
+      "Charles Creighton, [A History of Epidemics in Britain, vol. II](https://www.gutenberg.org/files/43671/old/43671-h/43671-h.htm)",
+      "[St Peter’s burial register](/history/st-peters-burials/)"
+    ],
+    "labels": ["weather", "economy", "community", "historical context"]
+  },
+  {
     "date": "1741",
     "title": "Atypical burials recorded",
     "description": "19 burials are recorded, including 6 from a single family and 4 from another family. Most years, Ilmer recorded no more than 5 burials in a year, so this atypical record indicates a contagious illness such as smallpox or influenza may have been present in the village.",
@@ -1461,7 +1539,16 @@
     "title": "Change of calendar",
     "description": "Great Britain changed from the Julian calendar to the Gregorian calendar losing the 11 days from 2nd September. The change of calendar also moved New Year's Day in England to January 1st. Therefore, the year 1751 ran from 25th March (Lady Day) to 31st December. The tax year remained the same, but with the missing 11 days added on, so the tax year ended on 5th April as it does today.",
     "references": ["[wikipedia](https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750)"],
-    "labels": ["document"]
+    "labels": ["document", "historical context"]
+  },
+  {
+    "date": "1766",
+    "title": "Food riots in Thame",
+    "description": "Crowds in Thame demanded lower prices for bread, cheese, butter and bacon. The cost of these staples may also have strained the budgets of Ilmer families who bought provisions at the market.",
+    "references": [
+      "[Thame trade and industry](https://astonrowant.wordpress.com/hundreds-history-heritage/thame-hundred/thame-trade-industry/)"
+    ],
+    "labels": ["economy", "community", "historical context"]
   },
   {
     "date": "1773",
@@ -1694,6 +1781,16 @@
     "labels": ["infrastructure"]
   },
   {
+    "date": "26 November 1830",
+    "title": "Swing Riots – threshing machines destroyed in Buckinghamshire",
+    "description": "Unrest began in Buckinghamshire on 11 November. On 26 November, protesters destroyed threshing machines at Waddesdon, Upper Winchendon and Blackgrove. That same day, a crowd marched from the Rye in High Wycombe to the Guildhall. Rioters from the High Wycombe area were tried at Aylesbury. For labourers in Ilmer, the prospect of losing winter work threshing grain by hand may have been a particular concern.",
+    "references": [
+      "[Buckinghamshire Military Museum Trust, chapter 5, 1815–1859](https://bmmt.co.uk/wp-content/uploads/Chapter-Five-1815-1859.pdf#page=40)",
+      "[Buckinghamshire Historic Towns Assessment, High Wycombe – Swing Riots](https://media.buckinghamshire.gov.uk/documents/high-wycombe-final-report.pdf#page=77)"
+    ],
+    "labels": ["farm", "community", "economy", "historical context"]
+  },
+  {
     "date": "16 Nov. 1831",
     "title": "Cottages and Land at Lockington for Sale",
     "description": "Cottages and Land at [Lockington](/history/lockington), currently occupied by John Allen, were to be sold. By the turn of the century, all residents would have abandoned the hamlet of Lockington. For half of the 20th century, Lockington would become the residence of the hermit Charles Belgrove.",
@@ -1920,7 +2017,7 @@
       "[Victoria County History of the County of Oxford, vol 7](https://www.british-history.ac.uk/vch/oxon/vol7/pp178-193)",
       "[Agriculture Survey of the county of Bucks](https://archive.org/details/bub_gb_mQjpGm3t6x8C/page/n337/mode/2up?q=butter), Rev. St. John Priest, 1810"
     ],
-    "labels": ["farm", "butter"]
+    "labels": ["farm", "butter", "historical context"]
   },
   {
     "date": "11 Dec. 1865",
@@ -1998,6 +2095,15 @@
     "labels": ["birth", "person"]
   },
   {
+    "date": "1877",
+    "title": "Cattle plague returns to Thame market",
+    "description": "Rinderpest again interrupted trading at Thame market. After the outbreak of 1865, no cattle had been brought there for a year. The renewed closure may have left Ilmer farmers looking for other buyers for their cattle.",
+    "references": [
+      "[Thame trade and industry](https://astonrowant.wordpress.com/hundreds-history-heritage/thame-hundred/thame-trade-industry/)"
+    ],
+    "labels": ["farm", "disease", "economy", "historical context"]
+  },
+  {
     "date": "31 May 1878",
     "title": "Birth of Ernest Goodchild",
     "description": "Ernest Goodchild was born in Ilmer to David and Elizabeth. Following the death of his parents when he was 8, Ernest emigrated to Canada aged 13.",
@@ -2058,6 +2164,15 @@
     "description": "Moreton John Edwin Frewen and Mrs Raper are listed as joint owners of the manor. Edwin Morris, John Read, Richard Belgrove, and Mrs Hannah Gomme are listed as farmers.",
     "references": ["Kelly's 1883"],
     "labels": ["farm", "land", "manor", "property"]
+  },
+  {
+    "date": "1883",
+    "title": "Foot-and-mouth disease closes Thame market",
+    "description": "Thame market closed during an outbreak of foot-and-mouth disease. Farmers in Ilmer who relied on the market to buy or sell livestock may have had to postpone their plans.",
+    "references": [
+      "[Thame trade and industry](https://astonrowant.wordpress.com/hundreds-history-heritage/thame-hundred/thame-trade-industry/)"
+    ],
+    "labels": ["farm", "disease", "economy", "historical context"]
   },
   {
     "date": "7 Mar. 1885",
@@ -2255,6 +2370,15 @@
     "description": "By 1894, Miss Elizabeth Moreton, Sister Elizabeth, owner of the Manor of Ilmer through a lifetime benefit, was living in Torquay leasing a property known as Cyprus on Ridgeway Road.",
     "references": ["HEAD, 1895", "Bucks Archive D-X_91 Deeds, 13 Nov. 1894"],
     "labels": ["infrastructure", "manor", "property"]
+  },
+  {
+    "date": "1894",
+    "title": "Swine fever disrupts Thame market",
+    "description": "An outbreak of swine fever forced Thame market to close. Anyone keeping pigs in Ilmer for sale there may have had to feed them for longer while waiting for the market to reopen.",
+    "references": [
+      "[Thame trade and industry](https://astonrowant.wordpress.com/hundreds-history-heritage/thame-hundred/thame-trade-industry/)"
+    ],
+    "labels": ["farm", "disease", "economy", "historical context"]
   },
   {
     "date": "29 Sep. 1897",
@@ -3674,6 +3798,16 @@
     "labels": ["farm"]
   },
   {
+    "date": "26 December 1962",
+    "title": "Boxing Day snow and the Big Freeze at Ilmer Nurseries",
+    "description": "Snow reached southern England on Boxing Day. Workers at [Ilmer Nurseries](/history/market-garden/) later recalled how, during the winter of 1962–63, they climbed the water tower to break the ice in the tank. When the steel pipe carrying water down from the tank froze, they thawed it with blowlamps and sometimes lit a small straw fire at its foot.",
+    "references": [
+      "[The market garden – recollections of nursery employees](/history/market-garden/)",
+      "[Severe winters, Met Office](https://weather.metoffice.gov.uk/learn-about/weather/case-studies/severe-winters)"
+    ],
+    "labels": ["weather", "farm", "business"]
+  },
+  {
     "date": "7 Jan. 1963",
     "title": "Ilmer Halt Closes",
     "description": "Ilmer Halt station is closed. It had only been open for 34 years.",
@@ -4332,7 +4466,7 @@
     "description": "Keir Starmer, future prime minister, appeared on TV talk-show \"Kilroy\" about rave culture, representing the National Council for Civil Liberties. It had been just 3 months since the Longwick rave, which will have been on Keir's mind.",
     "image": "/images/kilroy.jpg",
     "references": ["[Kilroy, BBC TV 1989](https://youtu.be/3ihm3f1nOn8?si=y7yuVmbzIOcJIV_0&t=1144)"],
-    "labels": ["media"]
+    "labels": ["media", "historical context"]
   },
   {
     "date": "1989",

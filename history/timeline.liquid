@@ -59,6 +59,9 @@ image: images/timeline.png
             {% assign regnalDate = event.date | regnalYears %}
             <span class="date"{% if regnalDate != empty %} data-regnal-date="{{ regnalDate | escape }}"{% endif %}>{{ event.date }}</span>
             {{ event.title }}</h2>
+          {% if event.labels contains 'historical context' %}
+            <span class="timeline-context">Historical context</span>
+          {% endif %}
           {% if event.smallimage %}
             <a
               href="{{event.image}}"
