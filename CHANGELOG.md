@@ -6,6 +6,7 @@ Generated automatically from [Conventional Commits](https://www.conventionalcomm
 
 ### Features
 
+- Historical context entries on the timeline ([4a7f6b0](https://github.com/rbirkby/Ilmer.org/commit/4a7f6b020098cb3adbedcf0329bba502388f5dfd))
 - Add link to mixtape on archive.org ([da0a7b9](https://github.com/rbirkby/Ilmer.org/commit/da0a7b9f79c59ae7c941ffb8a58ffc1e595a9d27))
 - Parish Service Timeline ([8569dfe](https://github.com/rbirkby/Ilmer.org/commit/8569dfe77c9cc982d249c389a92f7b082bcc7340))
 - amalgamation of land ([b4a8805](https://github.com/rbirkby/Ilmer.org/commit/b4a88052be232725571ba6119145923bd3e7b1c1))
