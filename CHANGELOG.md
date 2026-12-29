@@ -15,6 +15,7 @@ Generated automatically from [Conventional Commits](https://www.conventionalcomm
 
 ### Bug fixes
 
+- restore missing markdown link termination character ([f15a17a](https://github.com/rbirkby/Ilmer.org/commit/f15a17a1c1c34fb23de27a6833fd0123d306ba9a))
 - Correct timeline date ([efbfe9e](https://github.com/rbirkby/Ilmer.org/commit/efbfe9e90f7f5b33d31b48b4dffb1bf9e06ce597))
 
 ## November 2026
