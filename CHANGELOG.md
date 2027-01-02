@@ -2,6 +2,12 @@
 
 Generated automatically from [Conventional Commits](https://www.conventionalcommits.org/) by `scripts/changelog.ts`. Do not edit by hand.
 
+## January 2027
+
+### Features
+
+- Complete ditto'd surnames ([3e20c18](https://github.com/rbirkby/Ilmer.org/commit/3e20c18c8eba0aae77fc462b9df0115f211fad68))
+
 ## December 2026
 
 ### Features
