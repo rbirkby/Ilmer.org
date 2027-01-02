@@ -63,17 +63,17 @@ Oaths taken between 8th July, 1723 and 24th December, 1723 under the [Act of 9 G
 
 No Quaker affirmations or Roman Catholic registrations were recorded for Ilmer.
 
-| Signature | Name          | Place     |
-| --------- | ------------- | --------- |
-| L         | William       | Ilmer     |
-| X         | ?             | Ilmer     |
-| L         | Stephen       | Ilmer     |
-| XX        | William       | Ilmer (2) |
-| L         | ?             | Ilmer     |
-| L         | Thomas        | Ilmer     |
-| X         | Francis       | Ilmer     |
-| L         | Thomas        | Ilmer     |
-|           | Wolvyn, John  | Ilmer     |
-| L         | Woolvyn, John | Ilmer     |
+| Signature | Name                  | Place     |
+| --------- | --------------------- | --------- |
+| L         | Bowden, William       | Ilmer     |
+| X         | Gomm (Gomme), Mary    | Ilmer     |
+| L         | Gomm (Gomme), Stephen | Ilmer     |
+| XX        | Gomm (Gomme), William | Ilmer (2) |
+| L         | King, Thomas          | Ilmer     |
+| L         | Messenger, Thomas     | Ilmer     |
+| X         | Steward, Francis      | Ilmer     |
+| L         | Walter, Thomas        | Ilmer     |
+|           | Wolvyn, John          | Ilmer     |
+| L         | Woolvyn, John         | Ilmer     |
 
 _**source**: [Buckinghamshire Sessions Records: Volume 6, Bucks Record Society, edited by William Le Hardy, 1953](https://www.bucksrecsoc.org.uk/QS-VOLUMES/QS6.pdf)_
